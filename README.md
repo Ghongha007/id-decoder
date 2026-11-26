@@ -91,6 +91,7 @@ Made by [OSINT JOURNO](https://github.com/OSINT-JOURNO).
 
 ## Related
 
+- [photo-time-check](https://github.com/Ghongha007/photo-time-check): when could this photo have been taken? Metadata and shadows
 - [aircraft-shortlist](https://github.com/Ghongha007/aircraft-shortlist): candidate military aircraft types to compare, from a photo
 - [china-state-vessels](https://github.com/OSINT-JOURNO/china-state-vessels): a sourced list of Chinese state-linked vessels, with MMSIs checked in ITU MARS
 - [osint-visuals](https://github.com/Ghongha007/osint-visuals): evidence graphics, including ship and flight tracks that flag signal gaps
