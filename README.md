@@ -60,13 +60,23 @@ import { callsignIndex, decodeAny } from "./decoder.js";
 decodeAny("413212230", data);   // -> [{ type: "MMSI", verdict, facts: [{ label, value, source }], cautions: [...] }]
 ```
 
+## Building the page
+
+The page loads one plain script, `app.bundle.js`, which holds `decoder.js`, `app.js` and the tables in `data/`. That way
+it makes no further requests, so it also works inside sandboxed frames (such as a Hugging Face Space). After changing
+any of those files, rebuild it:
+
+```
+python3 tools/build_bundle.py
+```
+
 ## Tests
 
 ```
 node --test tests/
 ```
 
-The tests cover each identifier type, the FAA N-number pairs checked on the FAA Aircraft Registry, and a round trip
+The tests cover each identifier type, check that `app.bundle.js` is up to date, the FAA N-number pairs checked on the FAA Aircraft Registry, and a round trip
 across the N-number address range.
 
 ## Corrections

@@ -73,3 +73,10 @@ test("squawk codes", () => {
   assert.ok(has(first("7777"), "should never use it"));
   assert.equal(m.decodeAny("7800", data).length, 0 + m.decodeAny("7800", data).filter((r) => r.type === "SQUAWK").length); // 8 is not octal
 });
+
+test("app.bundle.js is up to date with decoder.js, app.js and data/", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const fresh = execFileSync("python3", ["-c", "import sys; sys.path.insert(0, 'tools'); import build_bundle; print(build_bundle.build(), end='')"],
+    { cwd: new URL("..", import.meta.url).pathname, encoding: "utf-8", maxBuffer: 1 << 24 });
+  assert.equal(fs.readFileSync(new URL("../app.bundle.js", import.meta.url), "utf-8"), fresh, "run: python3 tools/build_bundle.py");
+});

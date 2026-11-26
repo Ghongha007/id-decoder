@@ -8,7 +8,8 @@ let data = null;
 
 async function load() {
   try {
-    const get = async (f) => (await fetch(`data/${f}`)).json();
+    // the bundled page (app.bundle.js) carries the tables inline as ID_DATA; the modular version fetches them
+    const get = async (f) => (typeof ID_DATA !== "undefined" ? ID_DATA[f] : (await fetch(`data/${f}`)).json());
     const [mid, mmsi, callsigns, icao, rs] = await Promise.all(["mid.json", "mmsi_rules.json", "callsign_series.json", "icao24.json", "registration_squawk.json"].map(get));
     data = { mid, mmsi, callsigns, callsignIdx: callsignIndex(callsigns.series), icao, marks: rs.marks, squawks: rs.squawks };
     $("sources").innerHTML = [
@@ -43,7 +44,7 @@ function run() {
   $("results").innerHTML = res.length
     ? (res.length > 1 ? `<p class="note">This could be read ${res.length} ways; each is shown below.</p>` : "") + res.map(card).join("")
     : `<article class="card tone-grey"><div class="v-title">Not recognised</div><p>“${esc(q)}” doesn't match the format of any identifier this tool decodes${$("kind").value ? " of the type you chose" : ""}. Check for typing errors, or pick the type from the list.</p></article>`;
-  history.replaceState(null, "", "?q=" + encodeURIComponent(q));
+  try { history.replaceState(null, "", "?q=" + encodeURIComponent(q)); } catch (_) { /* not allowed in some sandboxed frames */ }
 }
 
 $("form").addEventListener("submit", (e) => { e.preventDefault(); run(); });
