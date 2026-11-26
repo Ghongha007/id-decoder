@@ -91,6 +91,7 @@ Made by [OSINT JOURNO](https://github.com/OSINT-JOURNO).
 
 ## Related
 
+- [aircraft-shortlist](https://github.com/Ghongha007/aircraft-shortlist): candidate military aircraft types to compare, from a photo
 - [china-state-vessels](https://github.com/OSINT-JOURNO/china-state-vessels): a sourced list of Chinese state-linked vessels, with MMSIs checked in ITU MARS
 - [osint-visuals](https://github.com/Ghongha007/osint-visuals): evidence graphics, including ship and flight tracks that flag signal gaps
 - [verify-mcp](https://github.com/Ghongha007/verify-mcp): an MCP server with keyless, read-only verification lookups
